@@ -26,7 +26,6 @@ https://bakrilivas-boop.github.io/YINGYU-/
 - `assets/lucide.min.js`：本地化图标库
 - `references/wiki/english_finals.md`：复习知识边界和速记表
 - `references/quiz_bank.json`：本地锁定题库样例
-- `.github/workflows/pages.yml`：GitHub Pages 自动部署
 
 ## 资料来源
 
@@ -43,9 +42,9 @@ https://bakrilivas-boop.github.io/YINGYU-/
 
 ## 部署
 
-推送到 GitHub 仓库 `main` 分支后，GitHub Actions 会自动发布到 Pages。
+当前站点使用 `gh-pages` 分支发布到 GitHub Pages。
 
-如果仓库没有自动开启 Pages，可以在 GitHub 仓库设置里进入 `Settings -> Pages`，将发布来源设为 `GitHub Actions`。
+如果仓库设置需要手动确认，可以在 GitHub 仓库设置里进入 `Settings -> Pages`，将发布来源设为 `Deploy from a branch`，分支选择 `gh-pages`，目录选择 `/ (root)`。
 
 ## 生成图说明
 
