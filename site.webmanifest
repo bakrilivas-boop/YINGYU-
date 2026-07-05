@@ -1,0 +1,16 @@
+{
+  "name": "期末英语冲刺台",
+  "short_name": "英语冲刺",
+  "description": "大学英语期末复习小工具：AWL 词库、语境填空、在线例句和错题本。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6f4ef",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "assets/app-icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

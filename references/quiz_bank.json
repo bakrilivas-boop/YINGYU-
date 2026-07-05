@@ -1,0 +1,135 @@
+{
+  "subject": "大学英语期末复习",
+  "version": "1.0",
+  "sources": [
+    {
+      "name": "Academic Word List",
+      "url": "https://www.wgtn.ac.nz/lals/resources/academicwordlist",
+      "use": "核心学术词条"
+    },
+    {
+      "name": "Datamuse API",
+      "url": "https://www.datamuse.com/api/",
+      "use": "在线近义词和联想词"
+    },
+    {
+      "name": "Free Dictionary API",
+      "url": "https://dictionaryapi.dev/",
+      "use": "在线英文释义和音频"
+    },
+    {
+      "name": "Tatoeba API",
+      "url": "https://api.tatoeba.org/",
+      "use": "在线例句"
+    }
+  ],
+  "chapters": [
+    {
+      "id": "academic-vocab",
+      "title": "AWL 学术核心词",
+      "focus": "识别词义、词族和常见搭配"
+    },
+    {
+      "id": "context-blank",
+      "title": "语境填空",
+      "focus": "根据例句语义选择词汇"
+    },
+    {
+      "id": "writing-chunks",
+      "title": "写作表达",
+      "focus": "使用学术表达组织观点"
+    }
+  ],
+  "questions": [
+    {
+      "id": "vocab-001",
+      "chapter": "academic-vocab",
+      "type": "choice",
+      "prompt": "analyse 的中文意思最接近哪一项？",
+      "options": ["分析；分解", "分发；分配", "建立；确立", "回应；反应"],
+      "answer": "分析；分解",
+      "explanation": "analyse 常与 data、results 搭配，表示分析数据或结果。"
+    },
+    {
+      "id": "vocab-002",
+      "chapter": "academic-vocab",
+      "type": "choice",
+      "prompt": "The results indicate that spaced review is effective. 句中 indicate 的意思是？",
+      "options": ["表明", "构成", "估计", "出口"],
+      "answer": "表明",
+      "explanation": "indicate that 是学术写作中表示结果说明的高频结构。"
+    },
+    {
+      "id": "vocab-003",
+      "chapter": "academic-vocab",
+      "type": "choice",
+      "prompt": "be similar to 的中文意思是？",
+      "options": ["与...相似", "由...组成", "从...受益", "参与..."],
+      "answer": "与...相似",
+      "explanation": "similar 的固定搭配是 be similar to。"
+    },
+    {
+      "id": "vocab-004",
+      "chapter": "context-blank",
+      "type": "blank",
+      "prompt": "A quiet ______ helps students focus during intensive revision.",
+      "options": ["environment", "authority", "income", "export"],
+      "answer": "environment",
+      "explanation": "quiet environment 表示安静的环境。"
+    },
+    {
+      "id": "vocab-005",
+      "chapter": "context-blank",
+      "type": "blank",
+      "prompt": "Good academic writing requires clear ______.",
+      "options": ["structure", "sector", "contract", "period"],
+      "answer": "structure",
+      "explanation": "clear structure 表示清晰结构，是作文评分常见要求。"
+    },
+    {
+      "id": "vocab-006",
+      "chapter": "context-blank",
+      "type": "blank",
+      "prompt": "The teacher will ______ both accuracy and fluency in the final exam.",
+      "options": ["assess", "derive", "vary", "occur"],
+      "answer": "assess",
+      "explanation": "assess 表示评估，符合考试评分语境。"
+    },
+    {
+      "id": "vocab-007",
+      "chapter": "writing-chunks",
+      "type": "choice",
+      "prompt": "“研究表明...” 更适合翻译为哪一项？",
+      "options": ["Research shows that...", "In the context of...", "A key factor is...", "This approach can..."],
+      "answer": "Research shows that...",
+      "explanation": "该结构可用于作文中引出依据。"
+    },
+    {
+      "id": "vocab-008",
+      "chapter": "academic-vocab",
+      "type": "choice",
+      "prompt": "play a role in 的中文意思是？",
+      "options": ["在...中发挥作用", "继续进行", "从...得出", "由...组成"],
+      "answer": "在...中发挥作用",
+      "explanation": "role 常用于 play an important role in。"
+    },
+    {
+      "id": "vocab-009",
+      "chapter": "context-blank",
+      "type": "blank",
+      "prompt": "Revision is a ______ of testing, correcting, and repeating.",
+      "options": ["process", "source", "policy", "formula"],
+      "answer": "process",
+      "explanation": "process 表示过程。"
+    },
+    {
+      "id": "vocab-010",
+      "chapter": "academic-vocab",
+      "type": "choice",
+      "prompt": "specific examples 中 specific 的意思是？",
+      "options": ["具体的", "合法的", "明显的", "经济的"],
+      "answer": "具体的",
+      "explanation": "specific 表示具体的、特定的。"
+    }
+  ]
+}

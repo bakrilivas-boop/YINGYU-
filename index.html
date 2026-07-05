@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="大学英语期末复习小工具：AWL 词库、语境填空、在线例句、发音和错题本。"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta property="og:title" content="期末英语冲刺台" />
+    <meta property="og:description" content="大学英语词汇、例句、刷题和错题回刷工具。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="assets/english-finals-hero.png" />
+    <title>期末英语冲刺台</title>
+    <link rel="icon" href="assets/app-icon.png" />
+    <link rel="manifest" href="site.webmanifest" />
+    <link rel="preload" as="image" href="assets/english-finals-hero.webp" type="image/webp" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="assets/lucide.min.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark">EN</span>
+          <div>
+            <h1>期末英语冲刺台</h1>
+            <p>大学英语词汇 · 例句 · 错题回刷</p>
+          </div>
+        </div>
+        <div class="top-actions">
+          <button class="tool-button" id="sourcesBtn" type="button">
+            <i data-lucide="database"></i>
+            <span>资料来源</span>
+          </button>
+          <button class="tool-button is-active" id="onlineToggle" type="button">
+            <i data-lucide="wifi"></i>
+            <span>在线增强</span>
+          </button>
+        </div>
+      </header>
+
+      <main class="layout">
+        <aside class="side-panel" aria-label="复习概览">
+          <section class="metric-block">
+            <div class="metric-title">掌握率</div>
+            <div class="ring" id="masteryRing">
+              <span id="masteryPercent">0%</span>
+            </div>
+            <div class="metric-row">
+              <span>已练</span>
+              <strong id="studiedCount">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>正确率</span>
+              <strong id="accuracyRate">0%</strong>
+            </div>
+            <div class="metric-row">
+              <span>错题</span>
+              <strong id="wrongCount">0</strong>
+            </div>
+          </section>
+
+          <section class="plan-block">
+            <div class="section-heading">今日计划</div>
+            <div class="goal-switch" role="group" aria-label="复习目标">
+              <button class="goal-option is-selected" type="button" data-goal="balanced">均衡</button>
+              <button class="goal-option" type="button" data-goal="vocab">词汇</button>
+              <button class="goal-option" type="button" data-goal="wrong">错题</button>
+            </div>
+            <div id="todayPlan" class="mini-list"></div>
+          </section>
+
+          <section class="source-badge">
+            <i data-lucide="cloud"></i>
+            <span id="sourceStatus">本地题库已就绪</span>
+          </section>
+        </aside>
+
+        <section class="workspace">
+          <nav class="tabs" role="tablist" aria-label="工具导航">
+            <button class="tab is-active" type="button" role="tab" data-tab="dashboard">
+              <i data-lucide="layout-dashboard"></i>
+              <span>总览</span>
+            </button>
+            <button class="tab" type="button" role="tab" data-tab="vocab">
+              <i data-lucide="book-open-text"></i>
+              <span>词库</span>
+            </button>
+            <button class="tab" type="button" role="tab" data-tab="quiz">
+              <i data-lucide="circle-check-big"></i>
+              <span>刷题</span>
+            </button>
+            <button class="tab" type="button" role="tab" data-tab="sentences">
+              <i data-lucide="text-quote"></i>
+              <span>例句</span>
+            </button>
+            <button class="tab" type="button" role="tab" data-tab="wrongbook">
+              <i data-lucide="notebook-tabs"></i>
+              <span>错题本</span>
+            </button>
+          </nav>
+
+          <section class="panel is-active" id="panel-dashboard" role="tabpanel">
+            <div class="dashboard-grid">
+              <article class="wide-panel hero-panel">
+                <div class="hero-copy">
+                  <div class="panel-heading">
+                    <div>
+                      <p class="kicker">Final Sprint</p>
+                      <h2>先抓高频学术词，再回刷错题</h2>
+                    </div>
+                    <button class="primary-button" id="startSprint" type="button">
+                      <i data-lucide="zap"></i>
+                      <span>开始 10 题</span>
+                    </button>
+                  </div>
+                  <div class="stage-track">
+                    <div class="stage is-current">
+                      <span>1</span>
+                      <strong>识别核心词</strong>
+                      <small>AWL Sublist 1</small>
+                    </div>
+                    <div class="stage">
+                      <span>2</span>
+                      <strong>例句填空</strong>
+                      <small>语境记忆</small>
+                    </div>
+                    <div class="stage">
+                      <span>3</span>
+                      <strong>错题回刷</strong>
+                      <small>薄弱项优先</small>
+                    </div>
+                  </div>
+                </div>
+                <figure class="hero-art">
+                  <picture>
+                    <source srcset="assets/english-finals-hero.webp" type="image/webp" />
+                    <img
+                      src="assets/english-finals-hero.png"
+                      width="1672"
+                      height="941"
+                      alt="阳光下的英语期末复习桌面，包含电脑学习面板、词卡、笔记和耳机"
+                      fetchpriority="high"
+                    />
+                  </picture>
+                </figure>
+              </article>
+
+              <article class="info-panel">
+                <div class="section-heading">薄弱词</div>
+                <div id="weakWords" class="chip-list"></div>
+              </article>
+
+              <article class="info-panel">
+                <div class="section-heading">写作连接词</div>
+                <div id="writingChunks" class="chunk-list"></div>
+              </article>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-vocab" role="tabpanel">
+            <div class="toolbar">
+              <label class="search-box">
+                <i data-lucide="search"></i>
+                <input id="wordSearch" type="search" placeholder="搜索单词 / 中文 / 标签" />
+              </label>
+              <div class="segmented" role="group" aria-label="词库筛选">
+                <button class="segment is-selected" type="button" data-filter="all">全部</button>
+                <button class="segment" type="button" data-filter="reading">阅读</button>
+                <button class="segment" type="button" data-filter="writing">写作</button>
+                <button class="segment" type="button" data-filter="translation">翻译</button>
+              </div>
+            </div>
+            <div class="word-grid" id="wordGrid"></div>
+          </section>
+
+          <section class="panel" id="panel-quiz" role="tabpanel">
+            <div class="quiz-shell">
+              <div class="quiz-header">
+                <div>
+                  <p class="kicker" id="quizMode">Vocabulary Check</p>
+                  <h2 id="quizTitle">准备开始</h2>
+                </div>
+                <button class="tool-button" id="newQuizBtn" type="button">
+                  <i data-lucide="refresh-cw"></i>
+                  <span>换一题</span>
+                </button>
+              </div>
+              <div class="quiz-body" id="quizBody"></div>
+              <div class="quiz-feedback" id="quizFeedback" aria-live="polite"></div>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-sentences" role="tabpanel">
+            <div class="sentence-layout">
+              <aside class="sentence-picker">
+                <div class="section-heading">例句词</div>
+                <select id="sentenceWord"></select>
+                <button class="primary-button" id="loadOnlineExamples" type="button">
+                  <i data-lucide="cloud-download"></i>
+                  <span>加载在线例句</span>
+                </button>
+              </aside>
+              <div class="sentence-main" id="sentenceMain"></div>
+            </div>
+          </section>
+
+          <section class="panel" id="panel-wrongbook" role="tabpanel">
+            <div class="wrongbook-header">
+              <div>
+                <p class="kicker">Review Loop</p>
+                <h2>错题本</h2>
+              </div>
+              <button class="tool-button" id="reviewWrongBtn" type="button">
+                <i data-lucide="rotate-ccw"></i>
+                <span>回刷错题</span>
+              </button>
+            </div>
+            <div id="wrongbookList" class="wrongbook-list"></div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <dialog id="sourcesDialog" class="sources-dialog">
+      <div class="dialog-head">
+        <h2>资料来源</h2>
+        <button class="icon-button" id="closeSources" type="button" aria-label="关闭">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="source-list">
+        <a href="https://www.wgtn.ac.nz/lals/resources/academicwordlist" target="_blank" rel="noreferrer">
+          Victoria University of Wellington - Academic Word List
+        </a>
+        <a href="https://www.datamuse.com/api/" target="_blank" rel="noreferrer">
+          Datamuse API - related words and lexical metadata
+        </a>
+        <a href="https://dictionaryapi.dev/" target="_blank" rel="noreferrer">
+          Free Dictionary API - English definitions and audio
+        </a>
+        <a href="https://api.tatoeba.org/" target="_blank" rel="noreferrer">
+          Tatoeba API - CC BY example sentences
+        </a>
+      </div>
+    </dialog>
+  </body>
+</html>
